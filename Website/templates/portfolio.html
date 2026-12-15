@@ -69,5 +69,24 @@
         </div>
     </section>
     {% endif %}
+
+    {% comment %}
+    Private tools. Each card needs the SAME permission as the page it opens, so
+    nobody is shown a link that answers 403, and visitors to this public page see
+    nothing at all. The check here is only for display; the page has its own gate.
+    {% endcomment %}
+    {% if perms.scheduler.view_dashboard %}
+    <section class="card projects-card">
+        <h3>Private Tools</h3>
+        <div class="project-grid">
+            <article class="project-item">
+                <h4>Meeting Times</h4>
+                <p>One time in, everyone's local time out, with text to paste into the invite.
+                   Only you and others with access can see this card.</p>
+                <a href="{% url 'scheduler-home' %}">Open Meeting Times</a>
+            </article>
+        </div>
+    </section>
+    {% endif %}
 </main>
 {% endblock %}
