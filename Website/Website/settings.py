@@ -80,6 +80,7 @@ INSTALLED_APPS = [
     'listening', # private Spotify listening tracker (see the Spotify Listening Tracker scope)
     'learning', # Obsidian learning paths: PUBLIC reference + gated study layer (see the Fiber Bundles Learning Path scope)
     'practice', # ear-training drills: PUBLIC page, progress saved only when signed in (see the Music Interval Learning App scope)
+    'scheduler', # private meeting-time converter (see the Timezone Meeting Scheduler scope)
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

@@ -1,0 +1,256 @@
+/* Scheduler page. Scoped under #scheduler-page and built on app.css's custom
+ * properties, so it follows the palette and the light/dark toggle. .card and
+ * .eyebrow are defined per page in this codebase, hence the local copies. */
+
+#scheduler-page {
+  display: grid;
+  gap: 1rem;
+  background: transparent;
+}
+
+#scheduler-page .card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.2rem 1.4rem;
+  margin: 0;
+  box-shadow: 0 10px 26px var(--card-shadow);
+}
+
+#scheduler-page .eyebrow,
+#scheduler-page .sched-label {
+  display: block;
+  margin: 0 0 0.25rem;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+#scheduler-page h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+}
+
+#scheduler-page fieldset:not(.card) {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.sched-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-end;
+}
+
+.sched-controls input[type="time"],
+.sched-controls input[type="date"],
+.sched-controls select {
+  font: inherit;
+  color: var(--text);
+  color-scheme: light;
+  background: var(--panel-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  min-height: 2.6rem;
+}
+
+[data-theme="dark"] .sched-controls input,
+[data-theme="dark"] .sched-controls select {
+  color-scheme: dark;
+}
+
+#scheduler-page :is(input, select, button):focus-visible,
+.sched-switch label:focus-within {
+  outline: 2px solid var(--olive-500);
+  outline-offset: 2px;
+}
+
+.sched-switch {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  min-height: 2.6rem;
+}
+
+.sched-switch label {
+  display: flex;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.sched-switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sched-switch span {
+  display: flex;
+  align-items: center;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sched-switch input:checked + span,
+.sched-button {
+  background: var(--olive-700);
+  color: var(--panel);
+}
+
+.sched-button {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  min-height: 2.6rem;
+  cursor: pointer;
+}
+
+.sched-button:hover {
+  filter: brightness(1.12);
+}
+
+#scheduler-page .sched-button[hidden] {
+  display: none;
+}
+
+.sched-people {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#scheduler-page fieldset.sched-people {
+  margin-top: 1.1rem;
+}
+
+.sched-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: 1.2rem;
+  min-height: 2rem;
+  cursor: pointer;
+}
+
+.sched-person input,
+.sched-twice input {
+  accent-color: var(--olive-500);
+}
+
+#sched-results {
+  display: grid;
+  gap: 1rem;
+}
+
+.sched-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+
+.sched-row {
+  display: grid;
+  gap: 0.15rem;
+}
+
+#scheduler-page .sched-row-source {
+  border-color: var(--olive-500);
+}
+
+.sched-name {
+  font-weight: 700;
+}
+
+.sched-time {
+  font-size: 1.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sched-delta {
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: #5a3200;
+  background: #f6d9a8;
+}
+
+.sched-zone,
+#scheduler-page .sched-version {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+#scheduler-page .sched-version {
+  margin: 0;
+}
+
+.sched-invite-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sched-invite h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.sched-invite pre {
+  margin: 0.8rem 0 0;
+  overflow-x: auto;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+#scheduler-page .sched-error {
+  border-color: #be5d5d;
+}
+
+.sched-twice label {
+  display: block;
+  padding: 0.25rem 0;
+  cursor: pointer;
+}
+
+.sched-twice p {
+  margin: 0 0 0.4rem;
+}
+
+@media (max-width: 560px) {
+  .sched-rows {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .sched-row {
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+  }
+
+  .sched-time {
+    font-size: 1.5rem;
+    text-align: right;
+  }
+
+  .sched-zone {
+    text-align: right;
+  }
+}

@@ -46,6 +46,9 @@ urlpatterns = [
     # needs a login, enforced per endpoint rather than on the include. Adds public
     # pages, so it touches the same robots.txt / sitemap.xml gap as learning/.
     path("practice/", include("practice.urls")),
+    # Private meeting-time converter, gated like listening/. Its only link is a
+    # Portfolio card shown to people who hold the permission.
+    path("scheduler/", include("scheduler.urls")),
 ]
 
 if settings.DEBUG:

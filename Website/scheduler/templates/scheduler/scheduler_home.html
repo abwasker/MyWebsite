@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Meeting Times | A Notion To Ponder{% endblock %}
+
+{% block css_files %}
+<link rel="stylesheet" href="{% static 'scheduler/scheduler.css' %}?v=1.0" />
+{% endblock %}
+
+{% block content %}
+<main id="scheduler-page">
+    <section class="card">
+        <p class="eyebrow">Private</p>
+        <h2>Meeting Times</h2>
+
+        {% if not people %}
+        <p>Nobody is set up yet. Add people and their timezones under Scheduler in the admin.</p>
+        {% else %}
+        <form id="sched-form" method="get" action="{% url 'scheduler-home' %}">
+            <input type="hidden" name="sent" value="1" />
+            <div class="sched-controls">
+                <label>
+                    <span class="sched-label">Time</span>
+                    <input type="time" name="time" value="{{ data.time }}" required />
+                </label>
+                <label>
+                    <span class="sched-label">Date</span>
+                    <input type="date" name="date" value="{{ data.date }}" min="2000-01-01" max="2100-12-31" required />
+                </label>
+                <label>
+                    <span class="sched-label">In</span>
+                    <select name="zone">
+                        {% for zone, label in zones %}
+                        <option value="{{ zone }}" {% if zone == data.zone %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <fieldset class="sched-clock">
+                    <legend class="sched-label">Show as</legend>
+                    <div class="sched-switch">
+                        {% for value, label in clocks %}
+                        <label>
+                            <input type="radio" name="clock" value="{{ value }}" {% if value == data.clock %}checked{% endif %} />
+                            <span>{{ label }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+                <button type="submit" id="sched-submit" class="sched-button">Convert</button>
+            </div>
+            <fieldset class="sched-people">
+                <legend class="sched-label">Who</legend>
+                {% for person in people %}
+                <label class="sched-person">
+                    <input type="checkbox" name="who" value="{{ person.pk }}" {% if person.pk in chosen %}checked{% endif %} />
+                    {{ person.label }}
+                </label>
+                {% endfor %}
+            </fieldset>
+        </form>
+        {% endif %}
+    </section>
+
+    {% if people %}
+    <div id="sched-results" aria-live="polite">
+        {% for field, errors in form.errors.items %}{% for message in errors %}
+        <p class="card sched-error">{{ message }}</p>
+        {% endfor %}{% endfor %}
+        {% if error %}<p class="card sched-error">{{ error }}</p>{% endif %}
+
+        {% if rows %}
+        {% if ambiguous %}
+        <fieldset class="card sched-twice">
+            <legend class="sched-label">This time happens twice in {{ source_label }}</legend>
+            <p>The clocks go back that day. Which one do you mean?</p>
+            <label><input type="radio" form="sched-form" name="second" value="0" {% if not second %}checked{% endif %} /> The first, before the change</label>
+            <label><input type="radio" form="sched-form" name="second" value="1" {% if second %}checked{% endif %} /> The second, after the change</label>
+        </fieldset>
+        {% endif %}
+
+        <ul class="sched-rows">
+            {% for row in rows %}
+            <li class="card sched-row{% if row.is_source %} sched-row-source{% endif %}">
+                <span class="sched-name">{{ row.label }}</span>
+                <span class="sched-time">{{ row.time }}</span>
+                <span class="sched-date">
+                    {{ row.date }}
+                    {% if row.day_delta %}<strong class="sched-delta">{{ row.day_delta }}</strong>{% endif %}
+                </span>
+                <span class="sched-zone">{{ row.abbreviation }} · {{ row.offset }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <section class="card sched-invite">
+            <div class="sched-invite-head">
+                <h3>For the invite</h3>
+                <button type="button" id="sched-copy" class="sched-button">Copy</button>
+            </div>
+            <pre id="sched-invite-text">{{ invite }}</pre>
+        </section>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <p class="sched-version">Timezone data: {{ tz_version }}</p>
+</main>
+{% if people %}<script src="{% static 'scheduler/scheduler.js' %}?v=1.0" defer></script>{% endif %}
+{% endblock %}
