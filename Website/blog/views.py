@@ -55,6 +55,13 @@ portfolio_content = {
             "link_label": "Open Speed Reader",
         },
         {
+            "name": "Eye Speed Trainer",
+            "description": "The Speed Reader's opposite: the page stays still and a highlight "
+                           "jumps across it at a set pace for your eyes to follow.",
+            "url": "/eye-speed-trainer/",
+            "link_label": "Open Eye Speed Trainer",
+        },
+        {
             "name": "Interval Ladder",
             "description": "An ear-training tool for hearing the steps of a scale, named three "
                            "ways: solfège, numbers, and Byzantine neumes, with a choice of "
@@ -145,6 +152,10 @@ def about_page(request):
 
 def speed_reader_page(request):
     return render(request, "speedreader.html")
+
+
+def eye_speed_trainer_page(request):
+    return render(request, "eyespeedtrainer.html")
 
 
 def links_page(request):

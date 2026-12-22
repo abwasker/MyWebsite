@@ -21,6 +21,12 @@ PUBLIC_TOOLS = [
         "link_label": "Open Speed Reader",
     },
     {
+        "name": "Eye Speed Trainer",
+        "description": "Follow a highlight across a still page at a set pace, to practice moving your eyes.",
+        "url_name": "eye-speed-trainer",
+        "link_label": "Open Eye Speed Trainer",
+    },
+    {
         "name": "Interval Ladder",
         "description": "Train your ear to hear the steps of a scale, in Western or Byzantine tuning.",
         "url_name": "interval-ladder",

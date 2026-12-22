@@ -27,6 +27,7 @@ urlpatterns = [
     path("portfolio/", blog_views.portfolio_page, name="portfolio"),
     path("about/", blog_views.about_page, name="about"),
     path("speed-reader/", blog_views.speed_reader_page, name="speed-reader"),
+    path("eye-speed-trainer/", blog_views.eye_speed_trainer_page, name="eye-speed-trainer"),
     path("links/", blog_views.links_page, name="links"),
     path("resume/", blog_views.resume_page, name="resume"),
     # PUBLIC. Private tools appear on it only for people who may open them (blog/tools.py).

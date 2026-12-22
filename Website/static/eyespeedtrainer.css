@@ -1,0 +1,235 @@
+/* Eye Speed Trainer. Colours come from app.css's theme variables, so the page
+   follows light/dark. `background: transparent` keeps the dark-mode <main> panel
+   from showing square corners behind the card. */
+
+#eye-trainer-page {
+  background: transparent;
+  display: grid;
+  gap: 1.2rem;
+  margin-top: 1.8rem;
+}
+
+.et-intro p {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.et-intro h2 {
+  margin: 0.2rem 0;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+}
+
+.et-intro .et-eyebrow {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+}
+
+.et-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.4rem;
+  box-shadow: 0 10px 26px var(--card-shadow);
+}
+
+/* Paste */
+.et-paste summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.et-paste label {
+  display: block;
+  margin: 0.7rem 0 0.4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.et-paste textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.7rem;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  resize: vertical;
+}
+
+/* The page of text */
+.et-page {
+  position: relative;
+  isolation: isolate;
+  height: clamp(17rem, 46vh, 30rem);
+  padding: 1.2rem;
+  overflow: hidden;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.et-text {
+  margin: 0 auto;
+  line-height: 1.7;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+#eye-trainer-page .et-text p {
+  margin: 0 0 0.8em;
+  color: inherit;
+}
+
+.et-box {
+  position: absolute;
+  z-index: -1;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--olive-500) 38%, transparent);
+  /* Spreads past the letters without changing the measured size. */
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--olive-500) 38%, transparent);
+}
+
+.et-contrast .et-box {
+  display: none;
+}
+
+.et-contrast .et-text {
+  color: color-mix(in srgb, var(--text) 38%, var(--bg-soft));
+}
+
+.et-contrast .et-lit {
+  color: var(--text);
+}
+
+/* Progress and controls */
+.et-progress {
+  height: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.et-progress-fill {
+  width: 0;
+  height: 100%;
+  background: var(--olive-700);
+}
+
+.et-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.et-meta {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.et-card button {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+.et-card button:hover {
+  border-color: var(--olive-700);
+}
+
+.et-card button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.et-card .et-primary,
+.et-card .et-styles button[aria-pressed="true"] {
+  color: var(--panel);
+  background: var(--olive-700);
+  border-color: var(--olive-700);
+}
+
+.et-card .et-primary {
+  min-width: 6.5rem;
+}
+
+.et-card :is(button, input, textarea, summary):focus-visible {
+  outline: 2px solid var(--olive-500);
+  outline-offset: 2px;
+}
+
+/* Settings */
+.et-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.9rem 1.4rem;
+  align-items: end;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.et-settings .et-wide {
+  grid-column: 1 / -1;
+}
+
+.et-settings label > span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.et-settings output {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.et-settings input {
+  width: 100%;
+  margin: 0.4rem 0 0;
+  accent-color: var(--olive-500);
+}
+
+.et-styles {
+  display: flex;
+  gap: 0.4rem;
+}
+
+#eye-trainer-page .et-keys {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.et-keys kbd {
+  padding: 0.05rem 0.4rem;
+  font: inherit;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .et-keys {
+    display: none;
+  }
+}

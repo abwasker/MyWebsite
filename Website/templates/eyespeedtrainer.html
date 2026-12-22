@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Eye Speed Trainer | A Notion To Ponder{% endblock %}
+
+{% block css_files %}
+<link rel="stylesheet" href="{% static 'eyespeedtrainer.css' %}?v=1.0" />
+{% endblock %}
+
+{% block content %}
+<main id="eye-trainer-page">
+    <section class="et-intro">
+        <p class="et-eyebrow">Tools</p>
+        <h2>Eye Speed Trainer</h2>
+        <p>
+            Follow the highlight with your eyes as it jumps across the page. It's pacing practice, so
+            choose a speed at which you still take in what you read. To keep your eyes still instead,
+            try the <a href="{% url 'speed-reader' %}">Speed Reader</a>.
+        </p>
+    </section>
+
+    <section class="et-card">
+        <details class="et-paste" id="etPaste">
+            <summary>Paste your own text</summary>
+            <label for="etText">Your text stays in this browser. Leave a blank line between paragraphs.</label>
+            <textarea id="etText" rows="8"></textarea>
+            <button type="button" id="etLoad">Load text</button>
+        </details>
+
+        <div class="et-page" id="etPage">
+            <div class="et-box" id="etBox" hidden></div>
+            <div class="et-text" id="etWords"></div>
+        </div>
+        <div class="et-progress" id="etProgress" title="Click to jump">
+            <div class="et-progress-fill" id="etProgressFill"></div>
+        </div>
+
+        <div class="et-controls">
+            <button type="button" id="etPlay" class="et-primary">▶ Play</button>
+            <button type="button" id="etRestart">↺ Restart</button>
+            <button type="button" id="etBack">⏪ Line</button>
+            <button type="button" id="etForward">⏩ Line</button>
+            <span class="et-meta" id="etPosition"></span>
+        </div>
+
+        <div class="et-settings">
+            <label class="et-wide">
+                <span>Speed <output id="etWpmValue"></output></span>
+                <input type="range" id="etWpm" min="50" max="1500" step="10" />
+            </label>
+            <label>
+                <span>Highlight <output id="etGroupValue"></output></span>
+                <input type="range" id="etGroup" min="1" max="5" step="1" />
+            </label>
+            <label>
+                <span>Text size <output id="etSizeValue"></output></span>
+                <input type="range" id="etSize" min="14" max="36" step="1" />
+            </label>
+            <label>
+                <span>Line width <output id="etWidthValue"></output></span>
+                <input type="range" id="etWidth" min="30" max="100" step="5" />
+            </label>
+            <div role="group" aria-label="Highlight style" class="et-styles" id="etStyles">
+                <button type="button" data-style="box">Box</button>
+                <button type="button" data-style="contrast">Contrast</button>
+            </div>
+        </div>
+
+        <p class="et-keys">
+            <kbd>Space</kbd> play/pause &nbsp; <kbd>R</kbd> restart &nbsp;
+            <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> line back/forward &nbsp;
+            <kbd>&uarr;</kbd>/<kbd>&darr;</kbd> &plusmn;25 wpm
+        </p>
+    </section>
+</main>
+
+<script src="{% static 'eyespeedtrainer.js' %}?v=1.0"></script>
+{% endblock %}

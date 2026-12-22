@@ -13,7 +13,7 @@ from learning.models import LearningPath
 
 from .tools import PRIVATE_TOOLS, private_tools_for, public_tools
 
-PUBLIC = ["Speed Reader", "Interval Ladder"]
+PUBLIC = ["Speed Reader", "Eye Speed Trainer", "Interval Ladder"]
 PRIVATE = ["Meeting Times", "Listening", "Demo: Study"]
 
 
@@ -60,6 +60,13 @@ class ToolsTests(TestCase):
         for card in public_tools():
             with self.subTest(card=card["name"]):
                 self.assertEqual(self.client.get(card["url"]).status_code, 200)
+
+    def test_eye_speed_trainer_is_linked_from_portfolio_and_speed_reader(self):
+        """Both links Anosh asked for. The Portfolio's URL is a hardcoded string."""
+        link = f'href="{reverse("eye-speed-trainer")}"'
+        for page in ("portfolio", "speed-reader"):
+            with self.subTest(page=page):
+                self.assertContains(self.client.get(reverse(page)), link)
 
     def test_every_private_card_leads_to_a_page_that_gates_itself(self):
         cards = private_tools_for(self.everything)
