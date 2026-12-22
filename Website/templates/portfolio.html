@@ -71,21 +71,13 @@
     {% endif %}
 
     {% comment %}
-    Private tools. Each card needs the SAME permission as the page it opens, so
-    nobody is shown a link that answers 403, and visitors to this public page see
-    nothing at all. The check here is only for display; the page has its own gate.
+    The private tools this person may open, from blog/tools.py. Visitors get no
+    section at all. The public tools are left out because Projects lists them above.
     {% endcomment %}
-    {% if perms.scheduler.view_dashboard %}
+    {% if private_tools %}
     <section class="card projects-card">
-        <h3>Private Tools</h3>
-        <div class="project-grid">
-            <article class="project-item">
-                <h4>Meeting Times</h4>
-                <p>One time in, everyone's local time out, with text to paste into the invite.
-                   Only you and others with access can see this card.</p>
-                <a href="{% url 'scheduler-home' %}">Open Meeting Times</a>
-            </article>
-        </div>
+        <h3><a href="{% url 'tools' %}">Tools</a></h3>
+        {% include "includes/tool-grid.html" with tools=private_tools %}
     </section>
     {% endif %}
 </main>

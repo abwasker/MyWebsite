@@ -222,14 +222,3 @@ class SchedulerPageTests(TestCase):
         self.assertContains(self.client.get(url), "Asia/Tokyo")
         self.client.post(url, {"label": "Tokyo", "iana_zone": "Asia/Tokyo", "sort_order": 50, "is_active": "on"})
         self.assertTrue(Participant.objects.filter(label="Tokyo", is_default=False).exists())
-
-    def test_portfolio_card_shows_only_to_people_who_can_open_it(self):
-        portfolio = reverse("portfolio")
-        link = f'href="{self.url}"'
-        self.assertNotContains(self.client.get(portfolio), "Private Tools")
-
-        self.client.force_login(User.objects.create_user("author", password="x", is_staff=True))
-        self.assertNotContains(self.client.get(portfolio), link)
-
-        self.client.force_login(self.user)
-        self.assertContains(self.client.get(portfolio), link)

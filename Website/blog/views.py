@@ -11,6 +11,7 @@ from learning.models import LearningPath
 
 from .forms import CommentForm
 from .models import BlogPost, Comment, Poem
+from .tools import private_tools_for, public_tools
 
 portfolio_content = {
     "name": "Anosh",
@@ -52,6 +53,13 @@ portfolio_content = {
                            "without the eye having to travel back across the line.",
             "url": "/speed-reader/",
             "link_label": "Open Speed Reader",
+        },
+        {
+            "name": "Eye Speed Trainer",
+            "description": "The Speed Reader's opposite: the page stays still and a highlight "
+                           "jumps across it at a set pace for your eyes to follow.",
+            "url": "/eye-speed-trainer/",
+            "link_label": "Open Eye Speed Trainer",
         },
         {
             "name": "Interval Ladder",
@@ -125,6 +133,16 @@ def portfolio_page(request):
     return render(request, "portfolio.html", {
         "portfolio": portfolio_content,
         "learning_paths": learning_paths,
+        "private_tools": private_tools_for(request.user),
+    })
+
+
+def tools_page(request):
+    """Every tool this person may open. Public; private tools are left out of the
+    context entirely for anyone without access, not just hidden in the template."""
+    return render(request, "tools.html", {
+        "public_tools": public_tools(),
+        "private_tools": private_tools_for(request.user),
     })
 
 
@@ -134,6 +152,10 @@ def about_page(request):
 
 def speed_reader_page(request):
     return render(request, "speedreader.html")
+
+
+def eye_speed_trainer_page(request):
+    return render(request, "eyespeedtrainer.html")
 
 
 def links_page(request):

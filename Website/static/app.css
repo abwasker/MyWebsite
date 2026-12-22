@@ -94,6 +94,9 @@ a {
 #main-navigation h1 {
   margin: 0;
   font-size: 1.55rem;
+  /* Keep the site name on one line; the links wrap instead when space runs out. */
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 #main-navigation h1 a {
@@ -103,7 +106,9 @@ a {
 
 #main-navigation nav {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem 0.75rem;
   align-items: center;
 }
 
@@ -277,5 +282,6 @@ main {
 
   #main-navigation nav {
     flex-wrap: wrap;
+    justify-content: flex-start;
   }
 }

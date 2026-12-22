@@ -27,8 +27,11 @@ urlpatterns = [
     path("portfolio/", blog_views.portfolio_page, name="portfolio"),
     path("about/", blog_views.about_page, name="about"),
     path("speed-reader/", blog_views.speed_reader_page, name="speed-reader"),
+    path("eye-speed-trainer/", blog_views.eye_speed_trainer_page, name="eye-speed-trainer"),
     path("links/", blog_views.links_page, name="links"),
     path("resume/", blog_views.resume_page, name="resume"),
+    # PUBLIC. Private tools appear on it only for people who may open them (blog/tools.py).
+    path("tools/", blog_views.tools_page, name="tools"),
     path("accounts/signup/", blog_views.signup_view, name="signup"),
     path("accounts/", include("django.contrib.auth.urls")),
     path("blog/", include("blog.urls")), # http://localhost:8000/blog/posts/my
@@ -46,8 +49,8 @@ urlpatterns = [
     # needs a login, enforced per endpoint rather than on the include. Adds public
     # pages, so it touches the same robots.txt / sitemap.xml gap as learning/.
     path("practice/", include("practice.urls")),
-    # Private meeting-time converter, gated like listening/. Its only link is a
-    # Portfolio card shown to people who hold the permission.
+    # Private meeting-time converter, gated like listening/. Linked only from
+    # the Tools page, which shows it to people who hold the permission.
     path("scheduler/", include("scheduler.urls")),
 ]
 
