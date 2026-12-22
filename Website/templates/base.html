@@ -18,7 +18,7 @@
         })();
     </script>
     {% include "includes/favicon.html" %}
-    <link rel="stylesheet" href="{% static 'app.css' %}?v=2.0" />
+    <link rel="stylesheet" href="{% static 'app.css' %}?v=2.1" />
     {% block css_files %}{% endblock %}
 </head>
 
@@ -31,7 +31,7 @@
             <a href="{% url 'poetry-home' %}">Poetry</a>
             <a href="{% url 'portfolio' %}">Portfolio</a>
             <a href="{% url 'about' %}">About</a>
-            <a href="{% url 'speed-reader' %}">Speed Reader</a>
+            <a href="{% url 'tools' %}">Tools</a>
             {% if user.is_authenticated %}
             <a href="{% url 'admin:index' %}">Admin</a>
             <form method="post" action="{% url 'logout' %}" class="nav-auth-form">

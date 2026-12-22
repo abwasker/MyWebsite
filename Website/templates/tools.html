@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Tools | A Notion To Ponder{% endblock %}
+
+{% block css_files %}
+<link rel="stylesheet" href="{% static 'portfolio.css' %}?v=1.3" />
+{% endblock %}
+
+{% block content %}
+<main id="portfolio-page">
+    <section class="card projects-card intro">
+        <h2>Tools</h2>
+        {% include "includes/tool-grid.html" with tools=public_tools %}
+    </section>
+
+    {# Rendered only for people with access, so visitors never learn it exists. #}
+    {% if private_tools %}
+    <section class="card projects-card">
+        <h3>Private</h3>
+        <p>Visitors can't see this section. It lists only what your account can open.</p>
+        {% include "includes/tool-grid.html" with tools=private_tools %}
+    </section>
+    {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,9 @@
+<div class="project-grid">
+    {% for tool in tools %}
+    <article class="project-item">
+        <h4><a href="{{ tool.url }}">{{ tool.name }}</a></h4>
+        <p>{{ tool.description }}</p>
+        <a href="{{ tool.url }}">{{ tool.link_label }}</a>
+    </article>
+    {% endfor %}
+</div>

@@ -11,6 +11,7 @@ from learning.models import LearningPath
 
 from .forms import CommentForm
 from .models import BlogPost, Comment, Poem
+from .tools import private_tools_for, public_tools
 
 portfolio_content = {
     "name": "Anosh",
@@ -125,6 +126,16 @@ def portfolio_page(request):
     return render(request, "portfolio.html", {
         "portfolio": portfolio_content,
         "learning_paths": learning_paths,
+        "private_tools": private_tools_for(request.user),
+    })
+
+
+def tools_page(request):
+    """Every tool this person may open. Public; private tools are left out of the
+    context entirely for anyone without access, not just hidden in the template."""
+    return render(request, "tools.html", {
+        "public_tools": public_tools(),
+        "private_tools": private_tools_for(request.user),
     })
 
 
