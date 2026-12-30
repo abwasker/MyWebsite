@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Confirm Email | A Notion To Ponder{% endblock %}
+
+{% block css_files %}
+<link rel="stylesheet" href="{% static 'auth.css' %}?v=1.4" />
+{% endblock %}
+
+{% block content %}
+<main class="auth-page">
+    <section class="auth-card">
+        <p class="eyebrow">My Account</p>
+        {% if account %}
+        <h2>Confirm Your New Email</h2>
+        <p class="auth-copy">Use {{ new_email }} for the account {{ account.get_username }}?</p>
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            <button type="submit">Confirm</button>
+        </form>
+        {% else %}
+        <h2>This Link No Longer Works</h2>
+        <p class="auth-copy">It may have expired or already been used. You can ask for a new one from My Account.</p>
+        <a class="social-link" href="{% url 'my-account' %}">My Account</a>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

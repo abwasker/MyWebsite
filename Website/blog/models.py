@@ -220,9 +220,13 @@ class Comment(models.Model):
     )
     post_slug = models.SlugField(max_length=255, db_index=True)
     post_title = models.CharField(max_length=255)
+    # Comments outlive the account (V2 scope §2). NULL means it was deleted, and
+    # nothing else here says whose it was.
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,  # so one can still be edited in /admin/ afterwards
         related_name="comments",
     )
     content = models.TextField(max_length=1200)
@@ -238,5 +242,13 @@ class Comment(models.Model):
             models.Index(fields=["post", "is_approved"]),
         ]
 
+    @property
+    def author_name(self):
+        """What readers see. Never the login username."""
+        if self.user is None:
+            return "Former member"
+        profile = getattr(self.user, "profile", None)
+        return profile.public_name if profile else "Member"
+
     def __str__(self):
-        return f"{self.user} on {self.post_slug}"
+        return f"{self.author_name} on {self.post_slug}"

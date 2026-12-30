@@ -40,8 +40,9 @@ class PageAccessLogMiddleware:
     @staticmethod
     def _loggable(path):
         # These links are a way into an account until they are used, so never log one.
-        if path.startswith("/accounts/join/"):
-            return "/accounts/join/[hidden]/"
+        for prefix in ("/accounts/join/", "/accounts/email/"):
+            if path.startswith(prefix):
+                return f"{prefix}[hidden]/"
         if path.startswith("/accounts/reset/") and path != "/accounts/reset/done/":
             return "/accounts/reset/[hidden]/"
         return path

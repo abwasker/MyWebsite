@@ -1,11 +1,11 @@
 from django import forms
 from django.contrib.admin.forms import AdminAuthenticationForm
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm, SetPasswordForm, UserCreationForm
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
 
 from . import limits
-from .models import Invitation, normalize_email
+from .models import Invitation, Profile, normalize_email
 from .signals import email_taken
 
 
@@ -40,6 +40,64 @@ class LoginForm(LimitedLogin, AuthenticationForm):
 
 class AdminLoginForm(LimitedLogin, AdminAuthenticationForm):
     pass
+
+
+class DisplayNameForm(forms.ModelForm):
+    class Meta:
+        model = Profile
+        fields = ("display_name",)
+        help_texts = {"display_name": "Shown beside your comments."}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["display_name"].required = True
+
+
+class AsksCurrentPassword(forms.Form):
+    """Asks for the current password, so an unattended browser is not enough. Needs self.user."""
+
+    current_password = forms.CharField(
+        label="Current password", strip=False,
+        widget=forms.PasswordInput(attrs={"autocomplete": "current-password"}))
+
+    def clean_current_password(self):
+        parts = ("confirm", self.user.pk)
+        if not limits.hit(limits.CONFIRM_PASSWORD, *parts):
+            raise ValidationError("Too many tries. Please wait 15 minutes.", code="limited")
+        password = self.cleaned_data["current_password"]
+        if not self.user.check_password(password):
+            raise ValidationError("That isn't your current password.")
+        limits.clear(*parts)
+        return password
+
+
+class ConfirmPasswordForm(AsksCurrentPassword):
+    def __init__(self, user, *args, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+
+
+class ChangeEmailForm(ConfirmPasswordForm):
+    new_email = forms.EmailField(label="New email address", max_length=254,
+                                 widget=forms.EmailInput(attrs={"autocomplete": "email"}))
+    field_order = ["new_email", "current_password"]
+
+    def clean_new_email(self):
+        email = normalize_email(self.cleaned_data["new_email"])
+        if email == normalize_email(self.user.email):
+            raise ValidationError("That is already your email address.")
+        if email_taken(email, self.user):
+            raise ValidationError("Another account already uses this email address.")
+        return email
+
+
+class ChangePasswordForm(SetPasswordForm, AsksCurrentPassword):
+    field_order = ["current_password", "new_password1", "new_password2"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["new_password2"].label = "New password again"
+        self.fields["new_password2"].help_text = ""
 
 
 class InviteForm(forms.ModelForm):

@@ -43,7 +43,7 @@
             <li class="comment-item">
                 <p>{{ comment.content|linebreaksbr }}</p>
                 <p class="comment-meta">
-                    By {{ comment.user.profile.public_name|default:"Member" }} on
+                    By {{ comment.author_name }} on
                     <time datetime="{{ comment.created_at|date:'c' }}">{{ comment.created_at|date:"d M Y" }}</time>
                 </p>
             </li>

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Delete Account | A Notion To Ponder{% endblock %}
+
+{% block css_files %}
+<link rel="stylesheet" href="{% static 'auth.css' %}?v=1.4" />
+{% endblock %}
+
+{% block content %}
+<main class="auth-page">
+    <section class="auth-card">
+        <p class="eyebrow">My Account</p>
+        <h2>Delete Your Account?</h2>
+        <p><strong>Deleted for good:</strong></p>
+        <ul>
+            <li>Your username, display name, email address and password</li>
+            <li>Your Interval Ladder progress</li>
+            <li>Your study notes, progress and questions</li>
+        </ul>
+        <p><strong>Kept:</strong></p>
+        <ul>
+            <li>Your comments, shown as “Former member”. To have one removed, ask Anosh before you delete your account.</li>
+            <li>Copies in the site's private backups, until those are deleted.</li>
+        </ul>
+        <p>This can't be undone.</p>
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {% include "accounts/fields.html" %}
+            <div class="auth-actions">
+                <button type="submit" class="danger">Delete My Account</button>
+                <a class="social-link" href="{% url 'my-account' %}">Keep My Account</a>
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}
