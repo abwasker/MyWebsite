@@ -4,7 +4,7 @@
 {% block title %}Log In | A Notion To Ponder{% endblock %}
 
 {% block css_files %}
-<link rel="stylesheet" href="{% static 'auth.css' %}?v=1.1" />
+<link rel="stylesheet" href="{% static 'auth.css' %}?v=1.2" />
 {% endblock %}
 
 {% block content %}
@@ -38,6 +38,9 @@
             <button type="submit">Log In</button>
         </form>
 
+        <p class="auth-help">
+            <a href="{% url 'password_reset' %}">Forgot your password?</a>
+        </p>
         <p class="auth-help">
             Need an account? Contact the site owner. Public signup is closed for now.
         </p>
