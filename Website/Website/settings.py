@@ -214,6 +214,22 @@ LOGOUT_REDIRECT_URL = "home"
 RESUME_ACCESS_PASSWORD = os.environ.get("RESUME_ACCESS_PASSWORD", "viewresumeonwebsite")
 RESUME_REQUEST_EMAIL = os.environ.get("RESUME_REQUEST_EMAIL", "hello@example.com")
 
+# Email, sent through the site's own Gmail account (V2 scope, phase 1).
+# EMAIL_HOST_PASSWORD is a Google APP PASSWORD, never the account's real password.
+# Google displays it in four groups; the spaces are not part of it.
+EMAIL_HOST = "smtp.gmail.com"
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_TIMEOUT = 10  # seconds: a slow mail server must not hold a web worker
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "").strip()
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "").replace(" ", "")
+DEFAULT_FROM_EMAIL = f"A Notion To Ponder <{EMAIL_HOST_USER or 'noreply@localhost'}>"
+# Local development prints emails in the runserver terminal unless a password is
+# set. Production never does: a printed reset link would put a way into someone's
+# account in the server log.
+if DEBUG and not EMAIL_HOST_PASSWORD:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
 # Spotify listening tracker (see the "Spotify Listening Tracker" scope).
 # The refresh token is the durable credential; the one-time browser authorization
 # happens LOCALLY, so the server never needs a redirect URI.
@@ -244,6 +260,17 @@ if not DEBUG:
     # to a year + add `preload` once HTTPS is proven stable.
     SECURE_HSTS_SECONDS = 3600
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+
+    # Write errors to stderr, which systemd keeps: `journalctl -u gunicorn`.
+    # Django's default with DEBUG off is to email ADMINS, which is empty here, so
+    # errors vanished. That includes a password reset email that could not be
+    # sent: Django logs the failure and still tells the visitor it was sent.
+    LOGGING = {
+        "version": 1,
+        "disable_existing_loggers": False,
+        "handlers": {"stderr": {"class": "logging.StreamHandler", "level": "ERROR"}},
+        "loggers": {"django": {"handlers": ["stderr"], "level": "INFO"}},
+    }
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
