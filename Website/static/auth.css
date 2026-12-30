@@ -2,6 +2,11 @@
   max-width: 620px;
 }
 
+/* app.css fills <main> in the dark theme, which shows behind and between the cards. */
+[data-theme="dark"] main.auth-page {
+  background: none;
+}
+
 .auth-card {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -38,7 +43,10 @@
   margin-bottom: 0.35rem;
 }
 
-.auth-form input {
+.auth-form input,
+.auth-form textarea,
+.invitation textarea {
+  font: inherit;
   width: 100%;
   padding: 0.65rem 0.7rem;
   border: 1px solid var(--border);
@@ -99,4 +107,55 @@
 [data-theme="dark"] .auth-form button {
   background: var(--olive-500);
   color: #10200d;
+}
+
+.auth-card + .auth-card {
+  margin-top: 1.2rem;
+}
+
+.auth-hint {
+  margin: -0.5rem 0 0.9rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.find-email {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.2rem 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.find-email dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.9rem;
+}
+
+.find-email dt {
+  color: var(--muted);
+}
+
+.find-email dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.invitation {
+  border-top: 1px solid var(--border);
+  padding: 0.9rem 0;
+}
+
+.invitation h4 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.invitation details {
+  margin-bottom: 0.9rem;
+}
+
+.invitation button {
+  font: inherit;
+  font-weight: 700;
 }

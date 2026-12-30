@@ -1,0 +1,19 @@
+{% autoescape off %}Greetings,
+
+As a family member or friend of Anosh, you have been invited to create an account on his website. Details below.
+{% if invitation.note %}
+A note from Anosh:
+{{ invitation.note }}
+{% endif %}
+Website: A Notion To Ponder
+{{ site }}
+
+To create your account, open this link:
+{{ link }}
+
+It works once, and expires on {{ invitation.expires_at|date:"F j, Y" }}.
+
+You will choose a username, a display name and a password. Nobody can see your password, including Anosh.
+
+If you weren't expecting this, you can ignore it.
+{% endautoescape %}

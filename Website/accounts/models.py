@@ -1,7 +1,12 @@
 """What the site keeps about an account beyond Django's own user record."""
 
+import hashlib
+import secrets
+from datetime import timedelta
+
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
 
 def normalize_email(email):
@@ -45,3 +50,56 @@ class Attempt(models.Model):
 
     class Meta:
         indexes = [models.Index(fields=["key", "created_at"])]
+
+
+def _hash(token):
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+class InvitationQuerySet(models.QuerySet):
+    def pending(self):
+        """Not used yet. Includes expired ones, which can be sent again."""
+        return self.filter(accepted_at=None)
+
+    def usable(self, token):
+        return self.pending().filter(token_hash=_hash(token), expires_at__gt=timezone.now())
+
+
+class Invitation(models.Model):
+    """An invitation to register. The link in the email holds a secret token.
+
+    Only the token's hash is stored, so nobody reading the database can use a
+    link meant for someone else. That also means a link cannot be shown again:
+    sending again makes a new one and ends the old one.
+    """
+
+    GOOD_FOR = timedelta(days=7)
+
+    email = models.EmailField(max_length=254)
+    note = models.CharField(max_length=300, blank=True)
+    token_hash = models.CharField(max_length=64, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+    sent_at = models.DateTimeField(null=True)  # NULL when the email could not be sent
+    accepted_at = models.DateTimeField(null=True)
+    # The account it became. Deleting the account deletes this too, and its email address.
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True,
+                                related_name="invitation")
+
+    objects = InvitationQuerySet.as_manager()
+
+    def __str__(self):
+        return f"Invitation {self.pk}"
+
+    @property
+    def expired(self):
+        return self.expires_at <= timezone.now()
+
+    def renew(self):
+        """Save with a fresh link and expiry. Returns the token: the only time it is known."""
+        token = secrets.token_urlsafe(32)
+        self.token_hash = _hash(token)
+        self.expires_at = timezone.now() + self.GOOD_FOR
+        self.sent_at = None
+        self.save()
+        return token

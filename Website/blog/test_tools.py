@@ -54,7 +54,8 @@ class ToolsTests(TestCase):
     def test_each_person_sees_only_their_private_tools(self):
         self.assertEqual(self.names(self.scheduler_only), (PUBLIC, ["Meeting Times"]))
         self.assertEqual(self.names(self.everything), (PUBLIC, PRIVATE))
-        self.assertEqual(self.names(User.objects.create_superuser("root", password="x")), (PUBLIC, PRIVATE))
+        self.assertEqual(self.names(User.objects.create_superuser("root", password="x")),
+                         (PUBLIC, PRIVATE + ["Invitations"]))
 
     def test_public_cards_open_for_everyone(self):
         for card in public_tools():
