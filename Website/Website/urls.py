@@ -33,7 +33,7 @@ urlpatterns = [
     # PUBLIC. Private tools appear on it only for people who may open them (blog/tools.py).
     path("tools/", blog_views.tools_page, name="tools"),
     path("accounts/signup/", blog_views.signup_view, name="signup"),
-    path("accounts/", include("django.contrib.auth.urls")),
+    path("accounts/", include("accounts.urls")),
     path("blog/", include("blog.urls")), # http://localhost:8000/blog/posts/my
     # Staff-only listening tracker. Deliberately absent from the nav and from any
     # sitemap (Spotify Listening Tracker scope §4.3) — unlisted is not security,

@@ -87,6 +87,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'accounts', # display names, one account per email, login and reset limits. AFTER auth: it replaces auth's user admin
 ]
 
 MIDDLEWARE = [
@@ -157,6 +158,7 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {
         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+        'OPTIONS': {'min_length': 12},  # applies when a password is set; existing ones keep working
     },
     {
         'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',

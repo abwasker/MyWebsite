@@ -16,9 +16,9 @@
             Accounts are created by the site admin for v1. Log in to leave moderated comments on blog posts.
         </p>
 
-        {% if form.errors %}
-        <p class="auth-error">Your username and password did not match. Please try again.</p>
-        {% endif %}
+        {% for error in form.non_field_errors %}
+        <p class="auth-error">{{ error }}</p>
+        {% endfor %}
 
         <form method="post" class="auth-form">
             {% csrf_token %}
