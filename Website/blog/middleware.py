@@ -39,7 +39,9 @@ class PageAccessLogMiddleware:
 
     @staticmethod
     def _loggable(path):
-        # A reset link is a way into an account until it is used, so never log one.
+        # These links are a way into an account until they are used, so never log one.
+        if path.startswith("/accounts/join/"):
+            return "/accounts/join/[hidden]/"
         if path.startswith("/accounts/reset/") and path != "/accounts/reset/done/":
             return "/accounts/reset/[hidden]/"
         return path

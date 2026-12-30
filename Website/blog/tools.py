@@ -57,6 +57,13 @@ PRIVATE_TOOLS = [
     },
 ]
 
+INVITATIONS = {
+    "name": "Invitations",
+    "description": "Invite family and friends to create an account, and see who has joined.",
+    "url_name": "invitations",
+    "link_label": "Open Invitations",
+}
+
 
 def _card(tool):
     return {
@@ -87,4 +94,6 @@ def private_tools_for(user):
                 })
         else:
             cards.append(_card(tool))
+    if user.is_superuser:  # the page checks the same, not a permission (accounts/views.py)
+        cards.append(_card(INVITATIONS))
     return cards
