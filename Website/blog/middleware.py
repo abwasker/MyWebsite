@@ -28,7 +28,7 @@ class PageAccessLogMiddleware:
         auth_state = "authenticated" if request.user.is_authenticated else "anonymous"
         timestamp = timezone.now().isoformat()
         line = (
-            f"{timestamp} method={request.method} path={request.path} "
+            f"{timestamp} method={request.method} path={self._loggable(request.path)} "
             f"status={response.status_code} duration_ms={elapsed_ms} auth={auth_state}\n"
         )
 
@@ -36,6 +36,13 @@ class PageAccessLogMiddleware:
         with self._lock:
             with self.log_file.open("a", encoding="utf-8") as log:
                 log.write(line)
+
+    @staticmethod
+    def _loggable(path):
+        # A reset link is a way into an account until it is used, so never log one.
+        if path.startswith("/accounts/reset/") and path != "/accounts/reset/done/":
+            return "/accounts/reset/[hidden]/"
+        return path
 
     def _should_skip(self, path):
         return path == "/favicon.ico" or path.startswith(self.excluded_prefixes)

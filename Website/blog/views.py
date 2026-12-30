@@ -3,10 +3,9 @@ from django.contrib import messages
 from django.contrib.auth.views import redirect_to_login
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils import timezone
-from django.core.cache import cache
 from django.urls import reverse
 
+from accounts import limits
 from learning.models import LearningPath
 
 from .forms import CommentForm
@@ -244,7 +243,7 @@ def post_details(request, slug):
 
     approved_comments = (
         identified_post.comments.filter(is_approved=True)
-        .select_related("user")
+        .select_related("user__profile")
     )
 
     if request.method == "POST":
@@ -306,17 +305,8 @@ def signup_view(request):
 
 
 def _check_comment_rate_limit(user_id):
-    now = timezone.now()
-    minute_key = f"comment-cooldown-{user_id}"
-    daily_key = f"comment-daily-{user_id}-{now.date().isoformat()}"
-
-    if cache.get(minute_key):
+    if not limits.hit(limits.COMMENT_WAIT, "comment-wait", user_id):
         return "Please wait a few seconds before posting another comment."
-
-    day_count = cache.get(daily_key, 0)
-    if day_count >= 20:
+    if not limits.hit(limits.COMMENT_PER_DAY, "comment-day", user_id):
         return "You have reached the daily comment limit. Try again tomorrow."
-
-    cache.set(minute_key, 1, timeout=20)
-    cache.set(daily_key, day_count + 1, timeout=86400)
     return None
