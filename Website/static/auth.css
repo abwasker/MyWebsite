@@ -159,3 +159,14 @@
   font: inherit;
   font-weight: 700;
 }
+
+.auth-form button.danger,
+[data-theme="dark"] .auth-form button.danger {
+  background: #9a3838;
+  color: #fff;
+}
+
+/* Keeps a section's heading clear of the sticky header after its form is sent. */
+.auth-card[id] {
+  scroll-margin-top: 9rem;
+}

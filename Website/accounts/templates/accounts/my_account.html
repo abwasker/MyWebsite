@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Account | A Notion To Ponder{% endblock %}
+
+{% block css_files %}
+<link rel="stylesheet" href="{% static 'auth.css' %}?v=1.4" />
+{% endblock %}
+
+{% block content %}
+<main class="auth-page">
+    <section class="auth-card">
+        <p class="eyebrow">Logged in as {{ user.get_username }}</p>
+        <h2>My Account</h2>
+        <h3>Display name</h3>
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="name" />
+            {% include "accounts/fields.html" with form=name_form %}
+            <button type="submit">Save Name</button>
+        </form>
+    </section>
+
+    <section class="auth-card" id="email">
+        <h3>Email address</h3>
+        <p class="auth-copy">{% if user.email %}Yours is {{ user.email }}.{% else %}You don't have one yet, so you can't reset a forgotten password.{% endif %}</p>
+        {% if sent_to %}
+        <p><strong>Almost done.</strong> Open the link we sent to {{ sent_to }} to confirm it. Until then, nothing changes.</p>
+        {% include "accounts/find_email.html" %}
+        {% else %}
+        <form method="post" action="#email" class="auth-form">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="email" />
+            {% include "accounts/fields.html" with form=email_form %}
+            <button type="submit">Change Email</button>
+        </form>
+        {% endif %}
+    </section>
+
+    <section class="auth-card" id="password">
+        <h3>Password</h3>
+        <form method="post" action="#password" class="auth-form">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="password" />
+            {# Tells a password manager which account this is for. #}
+            <input type="text" name="username" value="{{ user.get_username }}" autocomplete="username" hidden />
+            {% include "accounts/fields.html" with form=password_form %}
+            <button type="submit">Change Password</button>
+        </form>
+    </section>
+
+    {% if not user.is_superuser %}
+    <section class="auth-card">
+        <h3>Delete account</h3>
+        <p class="auth-copy">You'll see exactly what is deleted before you confirm.</p>
+        <a class="social-link" href="{% url 'delete-account' %}">Delete My Account…</a>
+    </section>
+    {% endif %}
+</main>
+{% endblock %}

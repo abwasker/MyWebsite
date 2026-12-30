@@ -1,0 +1,10 @@
+{% autoescape off %}Hello {{ user.get_username }},
+
+You asked to use this address for your account on A Notion To Ponder. To confirm it, open this link:
+
+{{ link }}
+
+It expires in 24 hours. Your address stays the same until you confirm.
+
+If this wasn't you, you can ignore it.
+{% endautoescape %}

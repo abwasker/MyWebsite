@@ -1,0 +1,12 @@
+{% autoescape off %}Hello {{ user.get_username }},
+
+Someone logged in to your account on A Notion To Ponder asked to change its email address to:
+
+{{ new_email }}
+
+If this was you, open the link we sent to that address. There is nothing to do here.
+
+If it WASN'T you, reset your password now. That cancels the change and logs out everyone else:
+
+{{ reset }}
+{% endautoescape %}

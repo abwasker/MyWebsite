@@ -73,9 +73,9 @@ class PasswordRuleTests(TestCase):
         user = User.objects.create_user("ann", password="tk9$Lmq")  # set before the rule
         page = self.client.post(reverse("login"), {"username": "ann", "password": "tk9$Lmq"})
         self.assertRedirects(page, reverse("home"))
-        page = self.client.post(reverse("password_change"), {
-            "old_password": "tk9$Lmq", "new_password1": "tk9$Lmqwz4!", "new_password2": "tk9$Lmqwz4!"})
-        self.assertContains(page, "at least 12 characters")
+        page = self.client.post(reverse("my-account"), {
+            "action": "password", "current_password": "tk9$Lmq", "new_password1": "tk9$Lmqwz4!", "new_password2": "tk9$Lmqwz4!"})
+        self.assertIn("at least 12 characters", str(page.context["password_form"].errors))
         user.refresh_from_db()
         self.assertTrue(user.check_password("tk9$Lmq"))
 

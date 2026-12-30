@@ -34,6 +34,7 @@
             <a href="{% url 'tools' %}">Tools</a>
             {% if user.is_authenticated %}
             {% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+            <a href="{% url 'my-account' %}">My Account</a>
             <form method="post" action="{% url 'logout' %}" class="nav-auth-form">
                 {% csrf_token %}
                 <button type="submit" class="nav-auth-button">Log out</button>
